@@ -1,0 +1,44 @@
+POWER BI MODEL AND DASHBOARD BUILD
+
+Load these CSV tables:
+- aggregated_transaction_clean.csv
+- aggregated_user_clean.csv
+- map_transaction_clean.csv
+- map_user_clean.csv
+- top_transaction_clean.csv
+- top_user_clean.csv
+
+Model recommendation:
+Create a DimPeriod table with unique Year, Quarter, YearQuarter and YearQuarterIndex.
+Create a DimState table with unique state values. Create a DimDistrict table from map tables.
+Relate dimensions one-to-many to facts. Keep the six fact tables separate; do not append
+Aggregated, Map and Top facts into one additive fact table because they represent different
+levels/overlapping views of the same activity.
+
+10 dropdown slicers (select Dropdown style):
+1 State (DimState[state])
+2 District (DimDistrict[district])
+3 Year (DimPeriod[year])
+4 Quarter (DimPeriod[quarter])
+5 Year-Quarter (DimPeriod[year_quarter])
+6 Transaction Type (aggregated_transaction_clean[transaction_type])
+7 Mobile Brand (aggregated_user_clean[brand])
+8 Metric Group (use a disconnected selector table: Transactions / Users)
+9 Source Dataset (use a disconnected selector table listing six source tables)
+10 State Region (state grouping, if a region mapping is added; otherwise use Source Table slicer)
+Recommended replacement for #10 if no region map: Source Year Range / Source Dataset.
+For a strict 10 slicer build use State, District, Year, Quarter, Year-Quarter,
+Transaction Type, Brand, Metric Group, Source Dataset, and State.
+
+Visuals:
+- KPI cards: Total Transactions, Total Transaction Amount, Average Transaction Value,
+  Registered User Records.
+- Filled map: map_transaction_clean[state] as Location and [District Transactions] as size/color.
+  Use district-level table only when the user selects a state; avoid summing it with aggregate table.
+- Line chart: YearQuarter against Total Transactions.
+- Bar chart: Top 10 states using transaction count (state-quarter summary).
+- Bar chart: Top 10 districts using District Transactions.
+- Donut: Transaction Type and Total Transactions.
+- Bar chart: Brand and Registered User Records.
+- Matrix: State > District with district transaction count and amount.
+- Add drill-through page for state details.
